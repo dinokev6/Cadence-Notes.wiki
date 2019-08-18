@@ -1,15 +1,15 @@
-# Setup
+# Startup
 Create a directory for Genus in which you will run the program, and navigate into it.
-```
+```bash
 $ mkdir genus
 $ cd genus
 ```
 Create a startup script.
-```
+```bash
 $ vi startup.genus.181
 ```
 Paste the contents of [this script](../blob/master/startup%20scripts/genus.startup.181) into the file, and source it in a tcsh. 
-```
+```tcsh
 $ tcsh
 % source genus.startup.181
 ```
@@ -18,7 +18,7 @@ This script configures the Cadence base directory, license directory, and licens
 It then appends to the $PATH variable the path to the Genus binaries. _**Note:** This script gives you access to 32bit Genus. 64bit requires an additional path._
 
 Once the path is updated, you can run Genus simply through the `genus` command.
-```
+```tcl
 % genus
 TMPDIR is being set to /tmp/genus_temp_18772_ece-d01181524s.coeit.osu.edu_du.566_B0LC8B
 Cadence Genus(TM) Synthesis Solution.
@@ -41,6 +41,58 @@ Finished loading tool scripts (11 seconds elapsed).
 WARNING: This version of the tool is 294 days old.
 @genus:root: 1>
 ```
-The `@genus:root: 1>` indicates that you are now in the builtin tcl interpreter within genus, and you can now begin executing synthesis commands.
 
+The `@genus:root: 1>` indicates that you are now in the genus shell, and you can now begin executing genus commands.
 
+# Setup
+Create setup and run tcl scripts by running 
+```tcl
+@genus:root: 2> write_template -split -outfile run.tcl
+```
+This will generate a setup script that can be configured to load the libraries, as well as a run script that can be configured to automate the synthesis run. `-split` separates the setup and run into two scripts, setup_run.tcl and run.tcl.
+## Configuring Libraries
+Edit the setup script and configure the library search paths. Additional environment variables are defined to simplify the paths. They can also be absolute filepaths.
+```tcl
+set libpath /opt/local/cadence/design_kits/gpdk045/lan/flow/t1u1/reference_libs/GPDK045
+set timingpath $libpath/gsclib045_all_v4.4/gsclib045/timing
+set lefpath $libpath/gsclib045_all_v4.4/gsclib045/lef
+set qrcpath $libpath/gsclib045_all_v4.4/gsclib045/qrc/qx
+#######################################################################################
+set_db / .init_library_search_path [list $timingpath $lefpath $qrcpath]
+```
+The `set_db / .init_library_search_path` tells Genus where to search for library files. When setting the technology files, LEF files, and QRC tech files, Genus will either search an absolute filepath, or within one of the directories specified with this command.
+
+_**Note:** If you want to specify multiple strings to an attribute in Genus, you must do so simultaneously using TCL List format. If you specify them sequentially, the new value will replace the old one.  
+Exceptions to this exist such as_ `read_lefs -lef <leffile1>` _and_ `read_lefs -add_lef <leffile2>`_; those accomplish the same thing as set_db._
+
+_**Note:** TCL list format can be specified using_ `{a b}` _or_ `[list a b $c]`_. Braces indicate that everything within should be interpreted as a string literal, therefore variable substitutions don't work, so we use the alternative._
+
+Once the library search paths are specified, the libraries can be loaded.
+```tcl
+set_db library fast_vdd1v0_basicCells.lib
+set_db lef_library {gsclib045_tech.lef gsclib045_macro.lef gsclib045_multibitsDFF.lef}
+set_db qrc_tech_file 
+```
+Specify _all_ LEF files when using `set_db lef_library`. It is a good idea to specify the tech.lef first; if you fail to do so and specify the macro.lef first, Genus will warn you.
+
+_**Note:** By specifying the LEF files, Genus will automatically configure the_ `interconnect_mode` _attribute from the default_ `wireload` _value to_ `ple`_. This sets the synthesis mode to Physical Layout Estimation (PLE), in which physical information is used by Genus to provide better closure with back-end tools._
+
+_**Note:** Again, if multiple LEF files are being specified using the_ `set_db lef_library` _command, they must be specified simultaneously, otherwise the new library will replace the old one._
+
+## Reading HDL
+HDL files can be read into Genus using the `read_hdl` command.
+```tcl
+read_hdl {top.v block1.v block2.v}
+```
+Unlike reading in attributes, HDL files **can** be read in sequentially.
+```
+read_hdl top.v
+read_hdl block1.v
+read_hdl block2.v
+```
+By default, Genus synthesizes Verilog files, and assumes they are written in Verilog-2001.
+# Miscellaneous
+Show all settings
+```
+vls -long -attribute /
+```
