@@ -1,3 +1,15 @@
+This page provides an introductory run down of the Genus synthesis flow. It configures Genus to be run in Physical Layout Estimation mode, and configures the libraries and search paths for the GPDK045 process.
+# Table Of Contents
+[Startup](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#startup)  
+[Setup](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#setup)
+* [Configuring Libraries](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#configuring-libraries)
+* [Configuring HDL Path](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#configuring-hdl-path)
+
+[Read HDL](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#reading-hdl)  
+[Elaboration](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#elaboration)  
+[Synthesis](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#synthesis)  
+[Reporting](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#reporting)  
+[Write HDL](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#write-hdl)
 # Startup
 Create a directory for Genus in which you will run the program, and navigate into it.
 ```bash
@@ -50,7 +62,7 @@ Create setup and run tcl scripts by running
 @genus:root: 2> write_template -split -outfile run.tcl
 ```
 This will generate a setup script that can be configured to load the libraries, as well as a run script that can be configured to automate the synthesis run. `-split` separates the setup and run into two scripts, setup_run.tcl and run.tcl.
-## Configuring Libraries
+### Configuring Libraries
 Edit the setup script and configure the library search paths. Additional environment variables are defined to simplify the paths. They can also be absolute filepaths.
 ```tcl
 set libpath /opt/local/cadence/design_kits/gpdk045/lan/flow/t1u1/reference_libs/GPDK045
@@ -79,7 +91,7 @@ _**Note:** By specifying the LEF files, Genus will automatically configure the_ 
 
 _**Note:** Again, if multiple LEF files are being specified using the_ `set_db lef_library` _command, they must be specified simultaneously, otherwise the new library will replace the old one._
 
-## Reading HDL
+# Reading HDL
 HDL files can be read into Genus using the `read_hdl` command.
 ```tcl
 read_hdl {top.v block1.v block2.v}
