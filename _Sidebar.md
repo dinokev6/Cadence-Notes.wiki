@@ -1,1 +1,0 @@
-[Setup](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#setup)
