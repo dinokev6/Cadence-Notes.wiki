@@ -72,7 +72,7 @@ set qrcpath $libpath/gsclib045_all_v4.4/gsclib045/qrc/qx
 #######################################################################################
 set_db / .init_library_search_path [list $timingpath $lefpath $qrcpath]
 ```
-The `set_db / .init_library_search_path` tells Genus where to search for library files. When setting the technology files, LEF files, and QRC tech files, Genus will either search an absolute filepath, or within one of the directories specified with this command.
+The `set_db / .init_library_search_path` tells Genus where to search for library files. When setting the technology files, LEF files, and QRC tech files, Genus will either search an absolute filepath, or within one of the directories specified with this command. The `/` indicates that the attribute will be set for the root level, configuring it for the entire Genus run. If `/` is used, a `.` must precede the attribute.
 
 _**Note:** If you want to specify multiple strings to an attribute in Genus, you must do so simultaneously using TCL List format. If you specify them sequentially, the new value will replace the old one.  
 Exceptions to this exist such as_ `read_lefs -lef <leffile1>` _and_ `read_lefs -add_lef <leffile2>`_; those accomplish the same thing as set_db._
@@ -91,6 +91,17 @@ _**Note:** By specifying the LEF files, Genus will automatically configure the_ 
 
 _**Note:** Again, if multiple LEF files are being specified using the_ `set_db lef_library` _command, they must be specified simultaneously, otherwise the new library will replace the old one._
 
+### Configuring HDL Path
+Similar to the `init_lib_search_path` attribute` specifying the library paths, the `init_hdl_search_path` tells Genus where to look when reading HDL files. The paths can be specified in the exact same way as the library paths, with multiple being concatenated in TCL list format.
+```tcl
+set some_path1 /path/to/files1
+set some_path2 /path/to/files2
+set some_path3 $some_path1/morefiles
+
+set_db / .init_hdl_search_path [list $some_path1 $some_path2 $some_path3]
+```
+If `init_hdl_search_path` is not set, it will default to searching in the current directory.  
+Alternatively, absolute filepaths can be used when reading HDL source files.
 # Reading HDL
 HDL files can be read into Genus using the `read_hdl` command.
 ```tcl
