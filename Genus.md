@@ -1,4 +1,5 @@
-This page provides an introductory run down of the Genus synthesis flow. It configures Genus to be run in Physical Layout Estimation mode, and configures the libraries and search paths for the GPDK045 process.
+This page provides an introductory run down of the Genus synthesis flow. It shows the commands to be run for an example file, and briefly describes what each command does.  
+This guide configures Genus to be run in Physical Layout Estimation mode, and configures the libraries and search paths for the GPDK045 process.
 # Table Of Contents
 [Startup](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#startup)  
 [Setup](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#setup)
