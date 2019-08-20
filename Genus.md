@@ -130,6 +130,7 @@ During elaboration, Genus will:
 * Infer registers
 * Perform high-level HDL optimization such as dead code removal
 * Check semantics
+
 In order to perform elaboration, the technology libraries must be read in. If you fail to specify the tech libs, Genus will give you an error.  
 If there are unresolved modules, Genus will search for them in the paths specified in the `init_hdl_search_path` attribute.  
 If it cannot find some modules, it will report which when the elaboration completes.
