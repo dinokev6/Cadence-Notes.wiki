@@ -1,5 +1,5 @@
 Welcome to the Cadence-Notes wiki!
-```tcl
+```verilog
 //Verilog HDL for "research", "8bitALU" "functional"
 
 
