@@ -35,7 +35,7 @@ _**Note:** This script gives you access to 32bit Genus. 64bit requires an additi
 Once the path is updated, you can run Genus simply through the `genus` command.
 ```tcl
 % genus
-TMPDIR is being set to /tmp/genus_temp_18772_ece-d01181524s.coeit.osu.edu_du.566_B0LC8B
+TMPDIR is being set to /tmp/genus_temp_18772...
 Cadence Genus(TM) Synthesis Solution.
 Copyright 2018 Cadence Design Systems, Inc. All rights reserved worldwide.
 Cadence and the Cadence logo are registered trademarks and Genus is a trademark
@@ -44,7 +44,7 @@ of Cadence Design Systems, Inc. in the United States and other countries.
 Version: 18.12-s018_1, built Thu Oct 25 18:11:18 EDT 2018
 Options: 
 Date:    Fri Aug 16 16:59:24 2019
-Host:    ece-d01181524s.coeit.osu.edu (x86_64 w/Linux 2.6.32-754.18.2.el6.x86_64) (14cores*56cpus*2physical cpus*Intel(R) Xeon(R) Gold 6132 CPU @ 2.60GHz 19712KB) (196946180KB)
+Host:    examplehost
 OS:      Red Hat Enterprise Linux Workstation release 6.10 (Santiago)
 
 Checking out license: Genus_Synthesis
