@@ -161,7 +161,7 @@ The `vcd` and `vls` commands can be used to navigate within the Hierarchy.
 ### Timing Report
 The `report_timing` command can be used to generate a timing report.
 ```tcl
-@genus:root: 10> report_timing
+@genus:design:alu: 10> report_timing
 ```
 ### Area Report
 The `report_gates` command can be used to generate a report listing all the gates, isntances, and total area of instances.
