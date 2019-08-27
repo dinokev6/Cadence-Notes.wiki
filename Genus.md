@@ -30,7 +30,7 @@ This script configures the Cadence base directory, license directory, and licens
 
 It then appends to the $PATH variable the path to the Genus binaries.
 
-_**Note:** This script gives you access to 32bit Genus. 64bit requires an additional path._
+_**Note:** This script should launch Genus in 64bit mode._
 
 Once the path is updated, you can run Genus simply through the `genus` command.
 ```tcl
@@ -75,6 +75,10 @@ set qrcpath $libpath/gsclib045_all_v4.4/gsclib045/qrc/qx
 #######################################################################################
 set_db / .init_library_search_path [list $timingpath $lefpath $qrcpath]
 ```
+
+For an example script, [see this file](https://github.com/dinokev6/Cadence-Notes/blob/master/setup_run.tcl).  
+This script is written to configure the libraries, but not the HDL search paths as they aren't necessary in this tutorial. This script covers everything in the Setup section of this guide.
+
 The `set_db / .init_library_search_path` tells Genus where to search for library files. When setting the technology files, LEF files, and QRC tech files, Genus will either search an absolute filepath, or within one of the directories specified with this command. The `/` indicates that the attribute will be set for the root level, configuring it for the entire Genus run. If `/` is used, a `.` must precede the attribute.
 
 _**Note:** If you want to specify multiple strings to an attribute in Genus, you must do so simultaneously using TCL List format. If you specify them sequentially, the new value will replace the old one.  
