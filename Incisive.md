@@ -54,10 +54,15 @@ You can change which work library you would like to compile into through the dro
 _**Note:** The dropdown menu will always default to what is specified as the default work library every time the_ `Verilog Compiler...` _is invoked. The default work library can be configured by right clicking on a library and selecting_ `set as work library` _._
 
 Your files now show up on the right, in the specified work library (default `worklib`).
-If you are doing behavioral simulation, skip to [Elaboration]()
-### Standard Cells
-# Elaboration
+If you are doing behavioral simulation, skip to [Elaboration](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#elaboration)  
 
+### Standard Cells
+Create a new library for compiling standard cells to through `Edit -> Add -> New Library...`.  
+>This is to contain all the cells within a separate library that you won't have to look at. This allows you to find the modules you care about faster, as only IES cares about the cells, and displaying 400 objects in the GUI is extremely laggy.
+
+Compile the `fast_vdd1v0_basicCells.v` file to the newly created library. Expand the library to verify that the cells are properly compiled.
+
+# Elaboration
 
 
 
