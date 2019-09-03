@@ -8,6 +8,7 @@ This page provides an introductory rundown on the NCLaunch portion of the Incisi
 
 [Elaboration](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#elaboration)  
 * [Back Annotations](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#back-annotations)
+
 [Simulation](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#simulation)
 
 # Startup
@@ -32,17 +33,21 @@ It then appends to the $PATH variable the path to the Incisive binaries.
 
 Once the path is updated, you can run IES through the `nclaunch` command.
 ```tcsh
-% nclaunch
+% nclaunch&
 ```
-
--pic1-
+<p align="center">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/startup.jpg">
+</p>
 
 Once IES starts, you should see an option to select the run mode. Select Multiple-Step.  
 >Single step bundles the ncvlog compiler, ncelab elaborator, and ncsim simvision simulator into a single command named IRUN. I've experienced some weird caching issues with IRUN, so this guide will be using the multi-step tool.
 
--pic2-
-
 In IES, you should see on the left the file browser, and a virtual library managed by a cds.lib on the right.
+<p align="center">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/tools.jpg">
+</p>
+
+On the top, there will be a tools menu that the various binaries can be invoked with.
 
 # Compiling Verilog
 ### Source Files
