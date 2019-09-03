@@ -7,6 +7,8 @@ This page provides an introductory rundown on the NCLaunch portion of the Incisi
 * [Standard Cells](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#standard-cells)
 
 [Elaboration](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#elaboration)  
+* [Back Annotations](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#back-annotations)
+[Simulation](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#simulation)
 
 # Startup
 Create a directory for Incisive in which you will run the simulator, and navigate into it.
@@ -130,7 +132,12 @@ module_instance
         maximum timing specifications.
     You can leave this as default.
 ```
+# Simulation
+After elaborating, you should see an item under the `snapshot` library.
 
+Expand this, select it, and invoke `Tools -> Simulator...`. You can leave the options default.
+
+The simvision window should now pop up, and you can press F2 to simulate.
 # NCHelp
 If you encounter a warning (*W) or error (*F) during any of the steps, you can run `nchelp <step> <errCode>` in the shell that IES was launched from to get a description of the error.  
 For example, if you encounter the *F,CUMSTS error during elaboration, you can get more info.
