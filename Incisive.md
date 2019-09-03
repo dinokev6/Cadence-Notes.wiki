@@ -77,7 +77,9 @@ Create a new library for compiling standard cells to through `Edit -> Add -> New
 
 >This is to contain all the cells within a separate library that you won't have to look at. This allows you to find the modules you care about faster, as only IES cares about the cells, and displaying 400 objects in the GUI is extremely laggy.
 
-Compile the `fast_vdd1v0_basicCells.v` file to the newly created library. Expand the library to verify that the cells are properly compiled.
+Compile the `fast_vdd1v0_basicCells.v` file to the newly created library.  
+You can find this file under the `verilog` folder inside of the standard cell library that you used for Genus. Use the same file that you used as the library, just with a `.v` instead of a `.lib` extension.  
+Expand the library to verify that the cells are properly compiled.
 
 <p align="center">
   <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/compiledstdcells.jpg">
