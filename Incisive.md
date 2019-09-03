@@ -109,8 +109,8 @@ $sdf_annotate ( “sdf_file” {, module_instance} {, “config_file”}
 The arguments are as follows.
 ```
 "sdf_file"
-Specifies the path to the SDF file. Relative file paths, i.e "~/genus/alu.sdf" 
-can be used.
+    Specifies the path to the SDF file. Relative file paths, i.e 
+    "~/genus/alu.sdf" can be used.
     The path must be in quotes.
     The SDF file can be in four different formats:
         Source - alu.sdf
