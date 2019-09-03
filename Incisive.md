@@ -88,52 +88,36 @@ $sdf_annotate ( “sdf_file” {, module_instance} {, “config_file”}
 ```
 The arguments are as follows.
 ```
-"sdf_file"
-    Specifies the path to the SDF file. Relative file paths, i.e "~/genus/alu.sdf" can be used.
-    The path must be in quotes.
-    The SDF file can be in four different formats:
-        Source - alu.sdf
-        Compiled - alu.sdf.X
-        Zipped - alu.sdf.gz
-        Zipped & Compiled - alu.sdf.gz.X
-    The file that Genus outputs is SDF source, using this is fine,  as the ncsdfc will
-    automatically compile the sdf file.
-module_instance
-    Optional: Specifies the scope that the annotation takes place. If not specified, the
-    module containing the $sdf_annotate call will be set as module_instance.
-    If this is not specified properly for a given SDF file, the elaborator will log a
-    very low percentage annotated.
-"config_file"
-    Optional: Specifies a path to a configuration file to control the timing. If you don't
-    specify a config file, the annotator uses default settings.
     The path must be in quotes.
     For now, omit this.
 "log_file"
-    Optional: Specifies a path to a log file. If you use this, you must supply -sdf_verbose
-    as an argument to the elaborator.
-    The path must be in quotes. If it is just a name, such as "sdf.log", it will be placed
-    in the IES launch directory.
-"mtm_spec"
+    Optional: Specifies a path to a log file. If you use this, you must supply 
+    -sdf_verbose as an argument to the elaborator.
+    The path must be in quotes. If it is just a name, such as "sdf.log", it 
+    will be placed in the IES launch directory.
+"mtm_spec" 
     Optional: Specifies the delay values to annotate, in quotes, chosen from:
         "MINIMUM" - annotates minimum delay value.
         "TYPICAL" - annotates typical delay value.
         "MAXIMUM" - annotates maximum delay value.
-        "TOOL_CONTROL" (default) - annotates from the command line option specified,
+        "TOOL_CONTROL" (default) - annotates from the command line option
+        specified.
         If no command line options are specified, this defaults to TYPICAL.
-    If using GPDK045's timing files, you should specify "MAXIMUM", as "TYPICAL" / "MINIMUM" causes
-    the annotator to annotate blank values since those timing values are blank, resulting in
-    ideal timing.
+    If using GPDK045's timing files, you should specify "MAXIMUM", as
+    "TYPICAL" / "MINIMUM" causes the annotator to annotate blank values
+    since those timing values are blank, resulting in ideal timing.
 "scale_factors"
-    Optional: Three positive real numbers that the SDF annotator uses to scale the minimum,
-    typical, and maximum delay values.
+    Optional: Three positive real numbers that the SDF annotator uses to scale
+    the minimum, typical, and maximum delay values.
     The syntax is "min_mult:typ_mult:max_mult"; the default is "1.0:1.0:1.0".
     Specifying this will override the config file.
 "scale_type"
-    Specifies how the annotator scales the timing specification, in quotes, chosen from:
+    Specifies how the annotator scales the timing specification, in quotes,
+    chosen from:
         "FROM_MINIMUM" - scales from minimum timing specification.
         "FROM_TYPICAL" - scales from typical timing specification.
         "FROM_MAXIMUM" - scales from the maximum timing specification.
-        "FROM_MTM" (default) - scales from the minimum, typical, and 
+        "FROM_MTM" (default) - scales from the minimum, typical, and
         maximum timing specifications.
     You can leave this as default.
 ```
