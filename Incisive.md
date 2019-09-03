@@ -36,7 +36,7 @@ Once the path is updated, you can run IES through the `nclaunch` command.
 % nclaunch&
 ```
 <p align="center">
-  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/startup.jpg">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/pics/incisive/startup.jpg">
 </p>
 
 Once IES starts, you should see an option to select the run mode. Select Multiple-Step.  
@@ -44,7 +44,7 @@ Once IES starts, you should see an option to select the run mode. Select Multipl
 
 In IES, you should see on the left the file browser, and a virtual library managed by a cds.lib on the right.
 <p align="center">
-  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/tools.jpg">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/pics/incisive/tools.jpg">
 </p>
 
 On the top, there will be a tools menu that the various binaries can be invoked with.
@@ -63,7 +63,7 @@ _**Note:** The dropdown menu will always default to what is specified as the def
 Your files now show up on the right, in the specified work library (default `worklib`).
 
 <p align="center">
-  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/compiledmodules.jpg">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/pics/incisive/compiledmodules.jpg">
 <\p>
 
 If you are doing behavioral simulation, skip to [Elaboration](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#elaboration)  
@@ -72,7 +72,7 @@ If you are doing behavioral simulation, skip to [Elaboration](https://github.com
 Create a new library for compiling standard cells to through `Edit -> Add -> New Library...`.
 
 <p align="center">
-  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/newlib1.jpg">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/pics/incisive/newlib1.jpg">
 <\p>
 
 >This is to contain all the cells within a separate library that you won't have to look at. This allows you to find the modules you care about faster, as only IES cares about the cells, and displaying 400 objects in the GUI is extremely laggy.
@@ -82,7 +82,7 @@ You can find this file under the `verilog` folder inside of the standard cell li
 Expand the library to verify that the cells are properly compiled.
 
 <p align="center">
-  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/compiledstdcells.jpg">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/pics/incisive/compiledstdcells.jpg">
 <\p>
 
 # Elaboration
@@ -92,7 +92,7 @@ Select the top level module, and invoke `Tools -> Elaborator...`.
 In the options menu, enable `Other Options`; specify `-timescale 1ns/1ns -sdf_verbose`.
 
 <p align="center">
-  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/elaboratetb.jpg">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/pics/incisive/elaboratetb.jpg">
 <\p>
 
 > The timescale option sets the default timescale for the simulator to use if a module doesn't have a timescale specified. This prevents the timescale undefined error, which occurs because IES requires all modules to have timescales defined.
@@ -167,7 +167,7 @@ After elaborating, you should see an item under the `snapshot` library.
 Expand this, select it, and invoke `Tools -> Simulator...`. You can leave the options default.
 
 <p align="center">
-  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/simulate.jpg">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/pics/incisive/simulate.jpg">
 <\p>
 
 The simvision window should now pop up, and you can press F2 to simulate.
