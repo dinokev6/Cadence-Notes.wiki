@@ -61,19 +61,37 @@ You can change which work library you would like to compile into through the dro
 _**Note:** The dropdown menu will always default to what is specified as the default work library every time the_ `Verilog Compiler...` _is invoked. The default work library can be configured by right clicking on a library and selecting_ `set as work library` _._
 
 Your files now show up on the right, in the specified work library (default `worklib`).
+
+<p align="center">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/compiledmodules.jpg">
+<\p>
+
 If you are doing behavioral simulation, skip to [Elaboration](https://github.com/dinokev6/Cadence-Notes/wiki/Incisive#elaboration)  
 
 ### Standard Cells
-Create a new library for compiling standard cells to through `Edit -> Add -> New Library...`.  
+Create a new library for compiling standard cells to through `Edit -> Add -> New Library...`.
+
+<p align="center">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/newlib1.jpg">
+<\p>
+
 >This is to contain all the cells within a separate library that you won't have to look at. This allows you to find the modules you care about faster, as only IES cares about the cells, and displaying 400 objects in the GUI is extremely laggy.
 
 Compile the `fast_vdd1v0_basicCells.v` file to the newly created library. Expand the library to verify that the cells are properly compiled.
+
+<p align="center">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/compiledstdcells.jpg">
+<\p>
 
 # Elaboration
 Expand the work library that your source files were compiled to, and expand the hierarchy of the stimulus file.
 
 Select the top level module, and invoke `Tools -> Elaborator...`.  
 In the options menu, enable `Other Options`; specify `-timescale 1ns/1ns -sdf_verbose`.
+
+<p align="center">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/elaboratetb.jpg">
+<\p>
 
 > The timescale option sets the default timescale for the simulator to use if a module doesn't have a timescale specified. This prevents the timescale undefined error, which occurs because IES requires all modules to have timescales defined.
 
@@ -88,6 +106,26 @@ $sdf_annotate ( “sdf_file” {, module_instance} {, “config_file”}
 ```
 The arguments are as follows.
 ```
+"sdf_file"
+Specifies the path to the SDF file. Relative file paths, i.e "~/genus/alu.sdf" 
+can be used.
+    The path must be in quotes.
+    The SDF file can be in four different formats:
+        Source - alu.sdf
+        Compiled - alu.sdf.X
+        Zipped - alu.sdf.gz
+        Zipped & Compiled - alu.sdf.gz.X
+    The file that Genus outputs is SDF source, using this is fine,  as the
+    ncsdfc will automatically compile the sdf file.
+module_instance
+    Optional: Specifies the scope that the annotation takes place. If not 
+    specified, the module containing the $sdf_annotate call will be set as
+    module_instance.
+    If this is not specified properly for a given SDF file, the elaborator will
+    log a very low percentage annotated.
+"config_file"
+    Optional: Specifies a path to a configuration file to control the timing. 
+    If you don't specify a config file, the annotator uses default settings.
     The path must be in quotes.
     For now, omit this.
 "log_file"
@@ -126,6 +164,10 @@ After elaborating, you should see an item under the `snapshot` library.
 
 Expand this, select it, and invoke `Tools -> Simulator...`. You can leave the options default.
 
+<p align="center">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/incisive/pics/simulate.jpg">
+<\p>
+
 The simvision window should now pop up, and you can press F2 to simulate.
 # NCHelp
 If you encounter a warning (*W) or error (*F) during any of the steps, you can run `nchelp <step> <errCode>` in the shell that IES was launched from to get a description of the error.  
@@ -140,5 +182,4 @@ ncelab/cumsts =
 	timescales for each module printed. Use -TIMESCALE option to
 	provide a timescale directive for all modules that don't have one.
 ```
-
 
