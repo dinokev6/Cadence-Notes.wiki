@@ -24,7 +24,7 @@ $ vi startup.genus.181
 Paste the contents of [this script](../blob/master/startup%20scripts/genus.startup.181) into the file, and source it in a tcsh. 
 ```tcsh
 $ tcsh
-% source genus.startup.181
+% source startup.genus.181
 ```
 This script configures the Cadence base directory, license directory, and license file so that a copy of Genus can be checked out.
 
