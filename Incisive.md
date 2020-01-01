@@ -21,7 +21,7 @@ Create a startup script.
 ```bash
 $ vi startup.incisive.152
 ```
-Paste the contents of [this script](../blob/master/startup%20scripts/incisive.startup.152) into the file, and source it in a tcsh. 
+Paste the contents of [this script](https://github.com/dinokev6/Cadence-Notes/blob/master/startup%20scripts/startup.incisive.152) into the file, and source it in a tcsh. 
 ```tcsh
 $ tcsh
 % source incisive.startup.152
