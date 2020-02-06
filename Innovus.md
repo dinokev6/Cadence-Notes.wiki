@@ -26,4 +26,12 @@ Now relaunch Cadence Virtuoso, and open Virtuoso Layout XL.
 <p align="center">
   <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/pics/innovus/VirtuosoLaunchInnovus.png">
 </p>
-From the File-> dropdown menu, you should now see `Innovus` as an option.
+From the Launch-> dropdown menu, you should now see `Innovus` as an option. Select it.
+
+_**Note:** This option only appears on Virtuoso Layout XL or GXL. Layout L will not have it._
+
+<p align="center">
+  <img src="https://github.com/dinokev6/Cadence-Notes/blob/master/pics/innovus/InnovusLaunchGUI.png">
+</p>
+This box should now apppear.  
+Innovus uses the process node for optimization purposes.
