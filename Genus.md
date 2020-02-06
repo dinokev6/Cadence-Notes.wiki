@@ -21,7 +21,7 @@ Create a startup script.
 ```bash
 $ vi startup.genus.181
 ```
-Paste the contents of [this script](../blob/master/startup%20scripts/genus.startup.181) into the file, and source it in a tcsh. 
+Paste the contents of [this script](../blob/master/startup%20scripts/startup.genus.181) into the file, and source it in a tcsh. 
 ```tcsh
 $ tcsh
 % source startup.genus.181
