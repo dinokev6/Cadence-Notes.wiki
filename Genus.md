@@ -8,6 +8,7 @@ This guide configures Genus to be run in Physical Layout Estimation mode, and co
 
 [Read HDL](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#reading-hdl)  
 [Elaboration](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#elaboration)  
+[Design Constraints](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#design-constraints)  
 [Synthesis](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#synthesis)  
 [Reports](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#reports)  
 [Exporting to Place & Route](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#exporting-netlist)
@@ -141,15 +142,51 @@ If it cannot find some modules, it will report which when the elaboration comple
 
 # Design Constraints
 Synopsis Design Constraints (SDC) can be used to supply parameters to Genus, such as timing information, drive, and loads.  
-Genus uses a superset of Synopsis' language, and has additional commands for constraining a design. It also uses a different unit of time.  
-Upon export into another tool, such as PnR in Innovus, the `write_sdc` command can be used to automatically translate Genus constraints into a common SDC form with proper units.
+Genus uses a subset of Synopsis' language, and has additional commands for constraining a design. It also uses a different unit of time.  
+Upon export into another tool, such as PnR in Innovus, the `write_sdc` command can be used to automatically translate Genus constraints into a common SDC form with proper units.  
 By default, Genus uses picoseconds and femtofarads as units. This can be changed by using the `set_time_unit` and `set_load_unit` commands.
 ```tcl
 set_time_unit -nanoseconds 1.0
 set_load_unit -femtofarads 1.0
 ```
-The `create_clock` command supplies Genus with clock waveforms. 
-
+The `create_clock` command supplies Genus with clock waveforms.  
+The most simple clock is provided in this script, a single clock named `clk1`, with a period of 1.0 nanoseconds (1 GHz), and distributed to all clock ports in the design.  
+By default, the duty cycle of this clock is 50%.
+```tcl
+create_clock -name clk1 -period 1.0 [clock_ports]
+```
+The `set_input_delay` and `set_output_delay` commands set the delay on the signal at the input and output ports relative to a clock.  
+The input delay is added to the total path delay, and the output delay is subtracted from the required arrival time.
+```tcl
+set_input_delay 0.1 -clock [get_clocks {clk1}] [all_inputs]
+set_output_delay 0.1 -clock [get_clocks {clk1}] [all_outputs]
+```
+The `set_driving_cell` command specifies the driving cell on an input. The driving cell must be a part of the standard cell library.  
+_If trying to drive a clock cell, the command must be set to `[clock_ports]`, as `[all_inputs]` will not include clock pins._
+```tcl
+set_driving_cell -cell INVX4 [all_inputs]
+set_driving_cell -cell INVX1 [all_outputs]
+```
+The `set_load` command specifies the load capacitance on the output ports.
+```tcl
+set_load 100.0 [all_outputs]
+```
+The entire script is shown below.
+```tcl
+set_time_unit -nanoseconds 1.0
+set_load_unit -femtofarads 1.0
+create_clock -name clk1 -period 1.0 [clock_ports]
+set_input_delay 0.1 -clock [get_clocks {clk1}] [all_inputs]
+set_output_delay 0.1 -clock [get_clocks {clk1}] [all_outputs]
+set_driving_cell -cell INVX4 [all_inputs]
+set_driving_cell -cell INVX1 [all_outputs]
+set_load 100.0 [all_outputs]
+```
+The script can then be read into Genus using the `read_sdc` command.
+```tcl
+@genus:root: #> read_sdc ALU.sdc
+```
+Genus will report if any commands failed.
 # Synthesis
 Genus performs synthesis in two steps:
 1. Synthesizing to generic logic
