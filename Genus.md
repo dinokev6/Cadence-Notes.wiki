@@ -27,8 +27,7 @@ Paste the contents of [this script](../blob/master/startup%20scripts/startup.gen
 $ tcsh
 % source startup.genus.181
 ```
-This script configures the Cadence base directory, license directory, and license file so that a copy of Genus can be checked out.
-
+This script configures the Cadence base directory, license directory, and license file so that a copy of Genus can be checked out.  
 It then appends to the $PATH variable the path to the Genus binaries.
 
 _**Note:** This script should launch Genus in 64bit mode._
