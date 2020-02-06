@@ -11,7 +11,7 @@ This guide configures Genus to be run in Physical Layout Estimation mode, and co
 [Design Constraints](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#design-constraints)  
 [Synthesis](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#synthesis)  
 [Reports](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#reports)  
-[Exporting to Place & Route](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#exporting-netlist)
+[Exporting to Place & Route](https://github.com/dinokev6/Cadence-Notes/wiki/Genus#exporting)
 # Startup
 Create a directory for Genus in which you will run the program, and navigate into it.
 ```bash
@@ -294,13 +294,19 @@ Instance Module  Cell Count  Cell Area  Net Area   Total Area
 alu                     328    669.294   468.172     1137.466 
 
 ```
-# Exporting Netlist
+# Exporting
+## Exporting Netlist
 The gate level netlist can be exported using the `write_hdl` command, redirecting output to a file with >.
 If the redirection is not used, the netlist will be printed to stdout.
 ```tcl
-@genus:design:alu #> write_hdl > final.v
+@genus:design:alu #> write_hdl > ../innovus/aluNetlist.v
 ```
-# Exporting SDF
+## Exporting SDC
+The `write_sdc` command translates the original Genus specific syntax to a more verbose common form that is compatible with Innovus.
+```tcl
+@genus:root: #> write_sdc > ../innovus/alu.sdc
+```
+## Exporting SDF
 The SDF file containing delays of the synthesized netlist can be exported using the `write_sdf` command, again redirecting output to a file with >.
 ```tcl
 @genus:design:alu #> write_sdf > alu.sdf
