@@ -94,3 +94,25 @@ addStripe -nets { VDD! VSS! } -layer Metal11 -direction horizontal -width 1.8 -s
 addStripe -nets { VDD! VSS! } -layer Metal10 -direction vertical -width 1.8 -spacing 4 -set_to_set_distance 10
 sroute
 ```
+`addStripe` adds the power grid with the specified horizontal and vertical metals.  
+`-width` defines how wide the metals are in μm.  
+`-spacing` defines the space between VDD and VSS stripes in μm.  
+`-set_to_set_distance` defines the space between each VDD stripe or VSS stripe in μm.  
+The metals selected for each direction should conform with HVH or VHV.  
+
+Place design with auto pin placement.
+```
+setPlaceMode -place_global_place_io_pins true
+place_design
+```
+
+Add filler cells.
+```
+addFiller -cell DECAP2 DECAP3 DECAP4 DECAP5 DECAP6 DECAP7 DECAP8 DECAP9 DECAP10 FILL1 FILL2 FILL4 FILL8 FILL16 FILL32 FILL64 -prefix FILL -fitGap
+```
+You should specify all available fill cells to this command so that it can select the appropriate ones to meet 100% core density.
+
+Route the design.
+```
+routeDesign
+```
