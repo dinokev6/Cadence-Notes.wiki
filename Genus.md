@@ -306,7 +306,7 @@ The `write_sdc` command translates the original Genus specific syntax to a more 
 @genus:root: #> write_sdc > ../innovus/alu.sdc
 ```
 ## Exporting SDF
-The SDF file containing delays of the synthesized netlist can be exported using the `write_sdf` command, again redirecting output to a file with >.
+The Standard Delay Format (SDF) file containing delays of the synthesized netlist can be exported using the `write_sdf` command, again redirecting output to a file with >.
 ```tcl
 @genus:design:alu #> write_sdf > alu.sdf
 ```
