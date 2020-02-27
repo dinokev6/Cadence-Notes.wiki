@@ -437,3 +437,8 @@ These will generate reports that you can view. If you see errors with connectivi
 After you have passed all checks as well as timing, you can save the design to Virtuoso.
 Open the GUI, and go to File -> Save, or press F2. From here, you can select which library and cellview to save it as.
 
+To save the SDF file, use `write_sdf` with the selected view.
+```
+write_sdf ALU.sdf
+```
+You can now export this to Incisive again to do postlayout simulations.
