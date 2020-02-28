@@ -165,7 +165,7 @@ set init_verilog { /home/du.566/cadence/GPDK45/synthesis/innovus/genus_outputs/A
 
 ***
 
-Set the technology and cell abstract information, and the MMMC view created earlier.
+Set the technology, cell abstract information and the MMMC view created earlier.
 ```tcl
 set init_oa_ref_lib { gsclib045 giolib045 gsclib045_tech }
 set init_abstract_view { abstract }
