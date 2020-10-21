@@ -211,7 +211,7 @@ The `report_timing` command can be used to generate a timing report.
 @genus:design:alu: #> report_timing
 ```
 ### Area Report
-The `report_gates` command can be used to generate a report listing all the gates, isntances, and total area of instances.
+The `report_gates` command can be used to generate a report listing all the gates, instances, and total area of instances.
 ```tcl
 @genus:design:alu #> report_gates
 ============================================================
